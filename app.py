@@ -62,7 +62,8 @@ def serve_image(mat, filename):
 @app.route("/callback", methods=["POST"])
 def callback():
     data = request.get_json(silent=True) or {}
-    base_url = request.url_root.rstrip("/")  # https://mat-bot-4lfy.onrender.com
+    proto = request.headers.get("X-Forwarded-Proto", "https")
+    base_url = f"{proto}://{request.host}"
     for event in data.get("events", []):
         if event.get("type") != "message":
             continue
